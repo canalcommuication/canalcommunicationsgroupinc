@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Canal Communications Group Inc</title>
+  <meta name="description" content="Structured communication and scalable digital systems." />
+
+  <style>
+    :root{
+      --bg:#071012;
+      --card:rgba(255,255,255,0.06);
+      --stroke:rgba(231,226,208,0.16);
+      --text:#E7E2D0;        /* cream */
+      --muted:rgba(231,226,208,0.72);
+      --accent:#2E7D6F;      /* swamp green */
+      --accent2:#1E3A34;     /* deep tech green */
+      --shadow:0 20px 60px rgba(0,0,0,0.55);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:radial-gradient(1200px 900px at 20% 10%, rgba(46,125,111,0.18), transparent 55%),
+                 radial-gradient(1000px 700px at 80% 20%, rgba(231,226,208,0.08), transparent 60%),
+                 var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* moving background */
+    #tsparticles{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+    }
+
+    /* subtle vignette overlay */
+    .vignette{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      background:radial-gradient(900px 600px at 50% 20%, rgba(0,0,0,0.15), rgba(0,0,0,0.65));
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px 18px 70px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:10px 0 22px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:240px;
+    }
+    .brand img{
+      width:40px;height:40px;object-fit:contain;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,0.55));
+    }
+    .brand .name{
+      line-height:1.05;
+      font-weight:700;
+      letter-spacing:0.3px;
+    }
+    .brand .name small{
+      display:block;
+      color:var(--muted);
+      font-weight:600;
+      letter-spacing:0.6px;
+      margin-top:4px;
+    }
+
+    nav{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:10px 12px;
+      border:1px solid rgba(231,226,208,0.10);
+      border-radius:999px;
+      background:rgba(0,0,0,0.12);
+      backdrop-filter: blur(10px);
+      transition:transform .15s ease, border-color .15s ease, color .15s ease;
+      font-weight:600;
+      font-size:13px;
+    }
+    nav a:hover{
+      transform:translateY(-1px);
+      border-color:rgba(46,125,111,0.55);
+      color:var(--text);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap:18px;
+      align-items:stretch;
+      margin-top:6px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-main{
+      padding:26px 24px 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .kicker{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(46,125,111,0.35);
+      background:rgba(46,125,111,0.10);
+      color:var(--muted);
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:99px;
+      background:var(--accent);
+      box-shadow:0 0 0 6px rgba(46,125,111,0.16);
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size:34px;
+      line-height:1.06;
+      letter-spacing:-0.6px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.55;
+      max-width:62ch;
+    }
+
+    .cta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(231,226,208,0.14);
+      background:rgba(0,0,0,0.16);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:0.2px;
+      transition:transform .15s ease, border-color .15s ease, background .15s ease;
+      min-width:170px;
+    }
+    .btn:hover{ transform:translateY(-1px); border-color:rgba(46,125,111,0.55) }
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(46,125,111,0.30), rgba(30,58,52,0.30));
+      border-color:rgba(46,125,111,0.45);
+    }
+
+    .hero-mark{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+      overflow:hidden;
+    }
+    .logo-box{
+      border-radius:18px;
+      border:1px dashed rgba(231,226,208,0.20);
+      background:rgba(0,0,0,0.14);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:170px;
+      overflow:hidden;
+    }
+    .logo-box img{
+      width:90%;
+      max-width:260px;
+      height:auto;
+      opacity:0.95;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,0.65));
+    }
+    .mini-points{
+      display:grid;
+      gap:10px;
+    }
+    .pill{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(231,226,208,0.12);
+      background:rgba(255,255,255,0.03);
+    }
+    .pill b{display:block; font-size:13px}
+    .pill span{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+    .col-6{grid-column: span 6}
+    .col-12{grid-column: span 12}
+
+    .section{
+      padding:22px;
+    }
+    .section h2{
+      margin:0 0 10px;
+      letter-spacing:-0.2px;
+    }
+    .section p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+    .svc{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(231,226,208,0.12);
+      background:rgba(0,0,0,0.12);
+    }
+    .svc h3{margin:0 0 6px; font-size:14px}
+    .svc p{margin:0; font-size:13px}
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .contact .box{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(231,226,208,0.12);
+      background:rgba(0,0,0,0.12);
+    }
+    .kv{
+      display:grid;
+      gap:10px;
+      margin-top:6px;
+    }
+    .kv div{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      border-bottom:1px solid rgba(231,226,208,0.10);
+      padding-bottom:10px;
+    }
+    .kv div:last-child{border-bottom:none;padding-bottom:0}
+    .kv strong{color:var(--text)}
+    .kv span{color:var(--muted); text-align:right}
+
+    footer{
+      margin-top:18px;
+      padding:16px 6px 0;
+      color:rgba(231,226,208,0.55);
+      font-size:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:space-between;
+      align-items:center;
+    }
+    footer b{color:rgba(231,226,208,0.78)}
+    .footline{
+      border-top:1px solid rgba(231,226,208,0.12);
+      padding-top:14px;
+      width:100%;
+    }
+
+    /* responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      nav{justify-content:flex-start}
+      .services{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      h1{font-size:30px}
+    }
+  </style>
+</head>
+
+<body>
+  <div id="tsparticles"></div>
+  <div class="vignette"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/logos/logo-horizontal.png" alt="Canal Communications Group Inc logo" />
+        <div class="name">
+          Canal Communications Group Inc
+          <small>Structured • Credible • Scalable</small>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card hero-main">
+        <div class="kicker"><span class="dot"></span> Modern Strategic Tech Presence</div>
+        <h1>Structured communication and scalable digital systems.</h1>
+        <p class="sub">
+          Canal Communications Group Inc helps organizations present clearly, operate confidently,
+          and grow with repeatable processes and a modern web presence.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="#contact">Request a Consultation</a>
+          <a class="btn" href="#services">View Services</a>
+        </div>
+      </div>
+
+      <div class="card hero-mark">
+        <div class="logo-box">
+          <img src="assets/logos/logo-mark.png" alt="Canal logo mark" />
+        </div>
+
+        <div class="mini-points">
+          <div class="pill">
+            <span class="dot" style="margin-top:2px"></span>
+            <div>
+              <b>Clean, executive, fundable look</b>
+              <span>Designed for professional credibility in business settings.</span>
+            </div>
+          </div>
+          <div class="pill">
+            <span class="dot" style="margin-top:2px"></span>
+            <div>
+              <b>Built for expansion + funnels</b>
+              <span>Ready for forms, intake, and next-step features over time.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="grid">
+      <div class="card section col-12">
+        <h2>About</h2>
+        <p>
+          Canal Communications Group Inc provides structured support for organizations seeking clarity,
+          credibility, and operational readiness. Our work focuses on building clear positioning,
+          a professional digital presence, and scalable infrastructure systems.
+        </p>
+      </div>
+    </section>
+
+    <section id="services" class="grid">
+      <div class="card section col-12">
+        <h2>Services</h2>
+        <p>Four pillars that keep the business clear, organized, and ready to grow.</p>
+
+        <div class="services">
+          <div class="svc">
+            <h3>Operational Structuring</h3>
+            <p>System setup for task flow, documentation, and repeatable processes.</p>
+          </div>
+          <div class="svc">
+            <h3>Communication Alignment</h3>
+            <p>Clear messaging and a narrative framework you can explain with confidence.</p>
+          </div>
+          <div class="svc">
+            <h3>Digital Foundation</h3>
+            <p>A modern website presence that supports credibility and visibility.</p>
+          </div>
+          <div class="svc">
+            <h3>Directed Expansion</h3>
+            <p>Funnels, forms, and connected systems added as the business scales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="grid">
+      <div class="card section col-12">
+        <h2>Contact</h2>
+        <p>For inquiries, consultations, or partnership discussions, use the details below.</p>
+
+        <div class="contact">
+          <div class="box">
+            <h3 style="margin:0 0 6px">Business Information</h3>
+            <div class="kv">
+              <div><strong>Phone</strong><span>(424) 320-8689</span></div>
+              <div><strong>Email</strong><span>info@canalcommunicationsgroupinc.com</span></div>
+              <div><strong>Address</strong><span>8484 Wilshire Boulevard Suite 515<br/>Beverly Hills, CA 90211</span></div>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3 style="margin:0 0 6px">Next Step</h3>
+            <p style="margin-top:10px">
+              If you’d like, we can add an intake form and routing rules (funnels) so inquiries go to the
+              right place automatically.
+            </p>
+            <p style="margin-top:10px">
+              Preferred email subject line:<br/>
+              <b>“Consultation Request — Canal Communications Group Inc”</b>
+            </p>
+          </div>
+        </div>
+
+        <footer class="footline">
+          <div>
+            <b>Canal Communications Group Inc</b> • (424) 320-8689 • info@canalcommunicationsgroupinc.com
+          </div>
+          <div>
+            8484 Wilshire Boulevard Suite 515, Beverly Hills, CA 90211
+          </div>
+          <div>
+            <b>Architected with EdgeLayer Systems.</b>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <!-- tsParticles (network lines + particles) -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
+  <script>
+    (async () => {
+      await tsParticles.load("tsparticles", {
+        background: { color: { value: "transparent" } },
+        fpsLimit: 60,
+        detectRetina: true,
+        particles: {
+          number: { value: 55, density: { enable: true, area: 900 } },
+          color: { value: ["#2E7D6F", "#E7E2D0"] },
+          links: {
+            enable: true,
+            distance: 160,
+            opacity: 0.25,
+            width: 1
+          },
+          move: {
+            enable: true,
+            speed: 0.55,
+            direction: "none",
+            outModes: { default: "out" }
+          },
+          opacity: { value: 0.55 },
+          size: { value: { min: 1, max: 3 } }
+        },
+        interactivity: {
+          events: {
+            onHover: { enable: true, mode: "grab" },
+            onClick: { enable: false, mode: "push" }
+          },
+          modes: {
+            grab: { distance: 200, links: { opacity: 0.35 } }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
